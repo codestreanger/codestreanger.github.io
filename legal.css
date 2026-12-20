@@ -1,0 +1,26 @@
+/* Estilo de las páginas legales (mismo aspecto que index.html) */
+:root{color-scheme:dark;--bg:#0e0d0f;--panel:#1a181c;--line:#2b282e;--ink:#f4f1ee;--soft:#b9b3ad;--red:#ff3b2f;--red2:#ff6a5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,"Segoe UI",sans-serif}
+a{color:var(--red2)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+header{position:sticky;top:0;background:rgb(14 13 15/.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{font:900 20px/1 Impact,"Arial Black",sans-serif;letter-spacing:.5px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--red);font-weight:inherit}
+.back{color:var(--soft);text-decoration:none;font-weight:600;padding:10px 0}
+.doc{padding-block:40px 80px}
+h1{font:900 clamp(30px,6vw,44px)/1.1 Impact,"Arial Black",sans-serif;margin:0 0 8px;letter-spacing:.3px}
+h2{font-size:20px;margin:36px 0 10px;color:var(--ink)}
+p,li{color:var(--soft)}
+p{margin:0 0 12px}
+strong{color:var(--ink)}
+ul{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:6px}
+.upd{font-size:14px;margin-bottom:28px}
+.box{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:18px 20px;margin:8px 0 16px}
+.box p:last-child{margin:0}
+.dato{background:#ffd84d;color:#111;font-weight:700;padding:0 6px;border-radius:4px}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}

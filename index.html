@@ -30,7 +30,7 @@ p{margin:0}
 .wrap{max-width:1180px;margin:0 auto}
 .lead{color:var(--soft);font-size:clamp(16px,1.6vw,19px);max-width:56ch}
 .center{text-align:center}.center .lead{margin-inline:auto}
-.hl{color:var(--yel);position:relative;white-space:nowrap}
+.hl{color:var(--yel);position:relative;white-space:nowrap;isolation:isolate}
 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.02em;height:.2em;background:var(--red);border-radius:4px;z-index:-1;transform-origin:left;transform:scaleX(0);animation:mark .8s .5s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes mark{to{transform:scaleX(1)}}
 
@@ -150,6 +150,52 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:none}
 .card p{font-size:15px;opacity:.85}
 .card:nth-child(1){--c:var(--yel)}.card:nth-child(2){--c:var(--red2)}.card:nth-child(3){--c:var(--blue)}
 .card:nth-child(4){--c:var(--cream)}.card:nth-child(5){--c:var(--mint)}.card:nth-child(6){--c:#c9a7ff}
+
+/* ganar dinero */
+.money{background:linear-gradient(180deg,var(--bg),#1a1206 60%,var(--bg))}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.way{padding:24px;border-radius:22px;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.way:hover{transform:translateY(-6px);border-color:var(--yel)}
+.way .num{font-family:"Archivo Black",sans-serif;font-size:44px;line-height:1;color:var(--yel);margin-bottom:12px}
+.way h3{font-size:19px}
+.way p{color:var(--soft);font-size:15px}
+.honest{display:flex;gap:16px;align-items:flex-start;margin-top:26px;padding:20px 22px;border-radius:20px;background:rgb(255 210 63/.08);border:1px solid rgb(255 210 63/.35)}
+.honest .ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--yel);color:var(--dark);font-weight:800;font-size:20px}
+.honest p{color:var(--soft)}
+.honest strong{color:var(--ink)}
+.comms{display:grid;grid-template-columns:auto minmax(0,.8fr) minmax(0,1.3fr);gap:16px;align-items:center;margin-top:16px}
+.comms .ttl{display:flex;flex-direction:column;justify-content:center;padding-right:8px}
+.comms .ttl b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:22px;line-height:1.1}
+.comms .ttl span{color:var(--soft);font-size:14px}
+.comm{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.comm .av{flex:none;display:flex}
+.comm .av i{width:30px;height:30px;border-radius:50%;border:2px solid var(--panel);margin-left:-10px;background:var(--c)}
+.comm .av i:first-child{margin-left:0}
+.comm h3{font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.comm p{color:var(--soft);font-size:14px}
+.comm .tg{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--mint);color:var(--dark)}
+/* la gratis, discreta */
+.comm.free{background:transparent;border-style:dashed;opacity:.85}
+.comm.free h3{font-size:16px}
+.comm.free .tg{background:#2b2431;color:var(--soft)}
+.comm.free .av i{width:24px;height:24px;filter:saturate(.4)}
+/* la premium, protagonista */
+.comm.pro{position:relative;overflow:hidden;padding:22px 22px;border:2px solid var(--yel);background:linear-gradient(135deg,#3a2a05,#1d1823 75%);box-shadow:0 0 0 4px rgb(255 210 63/.12),0 18px 40px -16px rgb(255 210 63/.55);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgb(255 210 63/.2),0 22px 50px -14px rgb(255 210 63/.75)}}
+.comm.pro::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 240 190/.18) 50%,transparent 60%);transform:translateX(-120%);animation:shine 4s 1s infinite;pointer-events:none}
+.comm.pro h3{font-size:20px;color:var(--yel)}
+.comm.pro p{color:var(--ink);font-size:15px}
+.comm.pro .tg{background:var(--yel)}
+.perks{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.perks li{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink)}
+.perks li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--yel);color:var(--dark);font-size:11px;font-weight:800}
+@media(max-width:420px){.perks{grid-template-columns:minmax(0,1fr)}}
+.comm.pro .crown{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--yel);color:var(--dark);box-shadow:0 8px 20px -8px var(--yel)}
+.comm.pro .crown svg{width:30px;height:30px}
+.comm.pro .best{position:absolute;top:0;right:18px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:0 0 10px 10px}
+@media(max-width:860px){.comms{grid-template-columns:minmax(0,1fr)}.comms .pro{order:-1;padding-top:32px}.comms .ttl{order:-2}}
+@media(max-width:1050px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ways{gap:10px}.way{padding:16px}.way .num{font-size:32px;margin-bottom:8px}.way h3{font-size:16px}}
 
 /* necesitas + dudas */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
@@ -313,6 +359,36 @@ footer nav a{color:var(--soft);padding:8px 0}
   </div>
 </section>
 
+<section class="band money" id="dinero">
+  <div class="wrap">
+    <h2 class="rv">Y lo mejor: <span class="hl">puedes ganar dinero</span> con tus vídeos</h2>
+    <p class="lead rv">Publicar más y mejor abre la puerta a la monetización de contenido. Hay más de 3 formas de generar ingresos con los vídeos que haces con Code Streanger, por ejemplo:</p>
+    <div class="ways">
+      <div class="way rv"><div class="num">01</div><h3>Monetización de las redes</h3></div>
+      <div class="way rv"><div class="num">02</div><h3>Marcas y patrocinios</h3></div>
+      <div class="way rv"><div class="num">03</div><h3>Enlaces de afiliado</h3></div>
+      <div class="way rv"><div class="num">04</div><h3>Vídeos para negocios</h3></div>
+    </div>
+    <div class="comms rv">
+      <div class="ttl"><b>Y no estarás solo</b><span>2 comunidades para avanzar</span></div>
+      <div class="comm free">
+        <span class="av" aria-hidden="true"><i style="--c:var(--red2)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--mint)"></i></span>
+        <div><h3>Comunidad gratis <span class="tg">Todos los alumnos</span></h3><p>Consejos básicos y novedades.</p></div>
+      </div>
+      <div class="comm pro">
+        <span class="best">Recomendada</span>
+        <span class="crown" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg></span>
+        <div><h3>Comunidad premium <span class="tg">De pago</span></h3><p>Te ayudo a mejorar paso a paso.</p>
+          <ul class="perks"><li>Consejos avanzados</li><li>Un vídeo nuevo cada semana</li><li>Novedades de IA al día</li><li>Novedades de monetización</li></ul></div>
+      </div>
+    </div>
+    <div class="honest rv">
+      <span class="ico" aria-hidden="true">!</span>
+      <p><strong>Sin promesas falsas:</strong> no garantizo ingresos. Lo que ganes depende de tu trabajo, de tu constancia y del empeño que pongas. Lo que sí te llevas es la herramienta para hacer vídeos de calidad en minutos y publicar mucho más.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" style="padding-top:0">
   <div class="wrap two">
     <div class="rv">
@@ -400,7 +476,7 @@ footer nav a{color:var(--soft);padding:8px 0}
   const incluye = [
     ["1","carpeta","La carpeta para Claude","La abres, le pides tu vídeo y te lo entrega listo para subir. Guion, voz, escenas y subtítulos."],
     [svg("guia"),"","Guía de instalación","Lo dejas listo una sola vez, paso a paso, aunque nunca hayas tocado un programa así."],
-    [svg("voz"),"","Tu voz o una gratis","Con tu voz clonada o con una voz gratuita en tu ordenador. Los subtítulos van palabra a palabra."],
+    [svg("voz"),"","Tu voz, ElevenLabs o una gratis","Con tu voz clonada, con una voz de ElevenLabs o con una voz gratuita en tu ordenador. Los subtítulos van palabra a palabra."],
     [svg("cara"),"","Tu personaje","Convierte tu foto en un personaje animado que habla en tus vídeos. O hazlos sin personaje."],
     ["5","ganchos","Portada, texto y 5 inicios","Cada vídeo sale con su portada, el texto del post y 5 versiones del principio para probar cuál engancha más."],
     [svg("mejora"),"","Recuerda lo que te gusta","Le dices tus preferencias una vez y las aplica en todos los vídeos siguientes."]

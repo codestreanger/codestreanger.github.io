@@ -189,6 +189,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:none}
 .perks{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
 .perks li{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink)}
 .perks li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--yel);color:var(--dark);font-size:11px;font-weight:800}
+.perks li:first-child{grid-column:1/-1;color:var(--yel)}
 @media(max-width:420px){.perks{grid-template-columns:minmax(0,1fr)}}
 .comm.pro .crown{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--yel);color:var(--dark);box-shadow:0 8px 20px -8px var(--yel)}
 .comm.pro .crown svg{width:30px;height:30px}
@@ -379,7 +380,7 @@ footer nav a{color:var(--soft);padding:8px 0}
         <span class="best">Recomendada</span>
         <span class="crown" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg></span>
         <div><h3>Comunidad premium <span class="tg">De pago</span></h3><p>Te ayudo a mejorar paso a paso.</p>
-          <ul class="perks"><li>Consejos avanzados</li><li>Un vídeo nuevo cada semana</li><li>Novedades de IA al día</li><li>Novedades de monetización</li></ul></div>
+          <ul class="perks"><li>Nuevos estilos y plantillas en cuanto salen</li><li>Consejos avanzados</li><li>Un vídeo nuevo cada semana</li><li>Novedades de IA al día</li><li>Novedades de monetización</li></ul></div>
       </div>
     </div>
     <div class="honest rv">

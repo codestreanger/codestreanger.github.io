@@ -247,6 +247,43 @@ footer nav a{color:var(--soft);padding:8px 0}
 .barsoon{font-family:"Archivo Black",sans-serif;font-size:18px}
 .bar .btn{min-height:48px;padding:0 20px;font-size:16px}
 
+/* fondos en movimiento con figuritas */
+[data-fx]{position:relative;overflow:hidden}
+[data-fx]>.wrap{position:relative;z-index:1}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;--sy:0;--mx:0;--my:0}
+/* capa de profundidad: lo cercano se mueve más al bajar y con el ratón */
+.fx .p{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);transform:translate3d(calc(var(--mx) * var(--z) * 26px),calc(var(--sy) * var(--z) * -1px + var(--my) * var(--z) * 18px),0);transition:transform .25s linear;will-change:transform}
+.fx .p.lejos{filter:blur(2px)}
+.fx i{display:block;width:100%;height:100%;opacity:var(--o);animation:fxfloat var(--d) ease-in-out var(--dl) infinite alternate}
+.fx i svg{display:block;width:100%;height:100%;animation:fxspin var(--sp) ease-in-out var(--dl) infinite alternate;filter:drop-shadow(0 6px 10px rgb(0 0 0/.35))}
+@keyframes fxfloat{to{transform:translate(var(--tx),var(--ty))}}
+@keyframes fxspin{from{transform:rotate(calc(var(--r) * -1))}to{transform:rotate(var(--r))}}
+/* las que suben (sección de vídeos) */
+.fx.rise .p{top:auto;bottom:-60px}
+.fx.rise i{animation:fxrise var(--d) linear var(--dl) infinite}
+@keyframes fxrise{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:var(--o);transform:translate(calc(var(--tx) * .2),calc(var(--h) * -.12)) scale(1)}85%{opacity:var(--o)}100%{transform:translate(var(--tx),calc(-1 * var(--h))) scale(1);opacity:0}}
+/* fondo espacio con estrellas que titilan y estrellas fugaces */
+.space{background:radial-gradient(900px 420px at 50% 0%,rgb(91 140 255/.16),transparent 70%),radial-gradient(700px 380px at 90% 100%,rgb(255 59 47/.12),transparent 70%),radial-gradient(600px 360px at 5% 60%,rgb(201 167 255/.1),transparent 70%),var(--bg)}
+.space .fx::before,.space .fx::after{content:"";position:absolute;inset:0;background-size:240px 240px;animation:twinkle 3.5s ease-in-out infinite alternate}
+.space .fx::before{background-image:radial-gradient(1.6px 1.6px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 60%,#fffc 50%,transparent 51%),radial-gradient(1.4px 1.4px at 40% 85%,#fffa 50%,transparent 51%)}
+.space .fx::after{background-size:330px 330px;background-image:radial-gradient(1.2px 1.2px at 85% 20%,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 10% 70%,#ffd23fcc 50%,transparent 51%);animation-delay:-1.7s}
+@keyframes twinkle{to{opacity:.3}}
+.shoot{position:absolute;top:var(--y);left:var(--x);width:160px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-24deg);opacity:0;animation:shoot var(--d) ease-in var(--dl) infinite}
+.shoot::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #fff}
+@keyframes shoot{0%,88%{opacity:0;transform:rotate(-24deg) translateX(0)}90%{opacity:1}100%{opacity:0;transform:rotate(-24deg) translateX(-520px)}}
+/* zona verde: olas y burbujas de chat escribiendo */
+.waves{position:absolute;left:0;bottom:0;width:200%;height:110px;animation:wave 14s linear infinite}
+.waves.w2{height:80px;animation-duration:9s;animation-direction:reverse;opacity:.7}
+@keyframes wave{to{transform:translateX(-50%)}}
+@media(max-width:860px){.hero .fx .p{opacity:.5}}
+.how::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 10%,rgb(255 255 255/.35),transparent 70%),radial-gradient(500px 300px at 90% 60%,rgb(91 140 255/.18),transparent 70%);animation:blob 12s ease-in-out infinite alternate;pointer-events:none}
+.tb{display:flex;gap:5px;align-items:center;justify-content:center;width:100%;height:100%;border-radius:18px 18px 18px 5px;background:rgb(255 255 255/.6);box-shadow:0 10px 24px -10px rgb(11 61 46/.5)}
+.tb.der{border-radius:18px 18px 5px 18px}
+.tb b{width:18%;aspect-ratio:1;border-radius:50%;background:#0b3d2e;animation:typing 1.2s ease-in-out infinite}
+.tb b:nth-child(2){animation-delay:.15s}.tb b:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-35%);opacity:1}}
+.fx .p.chat{width:calc(var(--s) * 1.6);height:var(--s)}
+
 /* aparecer al bajar (solo si hay JavaScript) */
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -270,6 +307,24 @@ footer nav a{color:var(--soft);padding:8px 0}
   .hl::after{transform:none}
   .js .rv{opacity:1;transform:none}
 }
+
+/* estilo neón: aurora, rejilla, haces de luz y emojis brillantes */
+.hero{background:#07060b}
+.hero::before,.hero::after{display:none}
+.aurora{position:absolute;inset:-40%;background:conic-gradient(from 0deg at 50% 50%,#ff3b2f,#ffd23f,#2ee6a8,#5b8cff,#c9a7ff,#ff3b2f);filter:blur(100px);opacity:.32;animation:spin 26s linear infinite}
+.grid3d{position:absolute;left:-60%;right:-60%;bottom:-4%;height:58%;background-image:linear-gradient(rgb(255 59 47/.75) 2px,transparent 2px),linear-gradient(90deg,rgb(91 140 255/.75) 2px,transparent 2px);background-size:64px 64px;transform:perspective(380px) rotateX(64deg);transform-origin:50% 100%;animation:gridmove 1.6s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 60%);opacity:.9}
+@keyframes gridmove{to{background-position:0 64px,0 0}}
+.horizon{position:absolute;left:0;right:0;bottom:46%;height:2px;background:linear-gradient(90deg,transparent,#ff3b2f,#ffd23f,#ff3b2f,transparent);box-shadow:0 0 24px 6px rgb(255 59 47/.6);opacity:.7}
+.emo{display:block;font-size:var(--s);line-height:1;filter:drop-shadow(0 0 14px rgb(255 255 255/.45)) drop-shadow(0 6px 10px rgb(0 0 0/.4))}
+.hero h1{text-shadow:0 0 30px rgb(255 59 47/.35)}
+.hero .hl{text-shadow:0 0 18px rgb(255 210 63/.8),0 0 40px rgb(255 210 63/.4)}
+.phone{box-shadow:0 0 0 2px rgb(255 59 47/.8),0 0 40px rgb(255 59 47/.55),0 0 90px rgb(91 140 255/.35),0 40px 80px -30px #000}
+.space{background:#06050a}
+.beam{position:absolute;top:-30%;width:180px;height:160%;background:linear-gradient(90deg,transparent,var(--c),transparent);filter:blur(8px);transform:rotate(18deg);animation:beam var(--d) ease-in-out infinite alternate;opacity:.55}
+@keyframes beam{from{transform:translateX(-30vw) rotate(18deg)}to{transform:translateX(30vw) rotate(-12deg)}}
+.vid .frame{box-shadow:0 0 0 1px var(--c),0 0 26px -2px var(--c),0 0 60px -10px var(--c)}
+.how{background:linear-gradient(135deg,#2ee6a8,#1fc7d6 55%,#5b8cff)}
+.how::before{background:radial-gradient(500px 260px at 20% 20%,rgb(255 255 255/.45),transparent 70%),radial-gradient(500px 300px at 85% 70%,rgb(201 167 255/.45),transparent 70%)}
 </style>
 </head>
 <body>
@@ -282,7 +337,7 @@ footer nav a{color:var(--soft);padding:8px 0}
   </div>
 </header>
 
-<section class="band hero">
+<section class="band hero" data-fx="hero">
   <div class="wrap">
     <div>
       <p class="soon" id="soon">Próximamente</p>
@@ -318,7 +373,7 @@ footer nav a{color:var(--soft);padding:8px 0}
 
 <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
-<section class="band">
+<section class="band space" data-fx="rise">
   <div class="wrap center">
     <h2 class="rv">Todos estos vídeos salieron de <span class="hl">una carpeta</span></h2>
     <p class="lead rv">Animales, ciencia, terror… Tú escribes el tema y Claude hace el resto.</p>
@@ -326,7 +381,7 @@ footer nav a{color:var(--soft);padding:8px 0}
   </div>
 </section>
 
-<section class="band how" id="como">
+<section class="band how" id="como" data-fx="how">
   <div class="wrap">
     <h2 class="rv">Hablas con Claude y él hace el vídeo</h2>
     <p class="lead rv">Como escribir en un chat. Tú decides el tema y apruebas el guion; lo demás lo hace solo.</p>
@@ -577,6 +632,90 @@ footer nav a{color:var(--soft);padding:8px 0}
   }
   if (quieto) { bubs.forEach(b => b.classList.add("in")); tasks.forEach(t => t.classList.add("on")); fill.style.width = "100%"; done.classList.add("in"); }
   else new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) runDemo(); }, {threshold:.4}).observe(demo);
+
+  // Fondos en movimiento con figuritas brillantes
+  // Degradados de color para las figuritas (se definen una vez)
+  const grads = {am:["#fff1a8","#ffc21a"], ro:["#ffb1a6","#ff3b2f"], az:["#c3d4ff","#4a78ff"], me:["#b8ffe6","#14c48c"], li:["#eadcff","#9d6bff"], bl:["#ffffff","#d9d3ff"]};
+  document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${
+    Object.entries(grads).map(([k,[a,b]]) => `<linearGradient id="g-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join("")}</defs></svg>`);
+  const fig = {
+    estrella:'<path fill="F" d="M12 1.5l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17l-6.4 3.7 1.6-7.1L1.8 8.8 9 8.1z"/><path fill="#fff6" d="M12 4.5l1.6 3.6-3.2.3z"/>',
+    brillo:'<path fill="F" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/>',
+    play:'<circle cx="12" cy="12" r="11" fill="F"/><path fill="#fff" d="M9.5 7.5v9l7-4.5z"/><ellipse cx="8" cy="6" rx="4" ry="2" fill="#fff5" transform="rotate(-30 8 6)"/>',
+    aro:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="F" stroke-width="4"/>',
+    corazon:'<path fill="F" d="M12 21s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 3.1C20.5 15.7 12 21 12 21z"/><ellipse cx="7.6" cy="9.5" rx="2" ry="1.2" fill="#fff8" transform="rotate(-35 7.6 9.5)"/>',
+    claqueta:'<path fill="F" d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path fill="#0d0b10" d="M2.6 4.6l15.5-3 .8 4-15.5 3z"/><path fill="#fff" d="M6 3.9l2-.4 1.9 3.3-2 .4zM11.5 2.8l2-.4 1.9 3.3-2 .4z"/>',
+    rayo:'<path fill="F" d="M13.5 1L4 14h6.5L9 23l11-13.5h-6.8z"/>',
+    nota:'<circle cx="6" cy="17.5" r="3.5" fill="F"/><circle cx="17" cy="14.5" r="3.5" fill="F"/><path fill="none" stroke="F" stroke-width="2.6" d="M9 17.5V5l11-3v12.5"/><path fill="F" d="M9 5l11-3v3.5L9 8.5z"/>',
+    check:'<circle cx="12" cy="12" r="11" fill="F"/><path fill="none" stroke="#0b3d2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M7 12.5l3.2 3L17 9"/>'
+  };
+  const FX = {
+    hero:{emojis:["🎬","✨","🎙️","🚀","⚡","🎨","💡"], n:12, tam:[22,48], opa:[.8,1], tipo:"flota",
+          decor:'<div class="aurora"></div><div class="horizon"></div><div class="grid3d"></div>'},
+    rise:{emojis:["❤️","🔥","😍","👏","⭐","💯","🎬"], n:30, tam:[18,40], opa:[.75,1], tipo:"sube", fugaces:4,
+          decor:'<div class="beam" style="--c:rgb(91 140 255/.35);--d:9s;left:20%"></div><div class="beam" style="--c:rgb(255 59 47/.3);--d:12s;left:65%"></div>'},
+    how:{emojis:["💬","✅","🤖","✨","🎙️"], n:9, tam:[24,42], opa:[.85,1], tipo:"flota", olas:true, bordes:true}
+  };
+  const azar = (a, b) => a + Math.random() * (b - a), elige = l => l[Math.floor(Math.random() * l.length)];
+  const movil = matchMedia("(max-width: 860px)").matches;
+  const capas = [];
+  $$("[data-fx]").forEach(sec => {
+    const cfg = FX[sec.dataset.fx]; if (!cfg) return;
+    const capa = document.createElement("div");
+    capa.className = "fx" + (cfg.tipo === "sube" ? " rise" : ""); capa.setAttribute("aria-hidden", "true");
+    const alto = sec.offsetHeight + 120, red = movil ? .55 : 1;
+    const pieza = (html, extra = {}) => {
+      const z = azar(.25, 1);                       // profundidad: 1 = cerca
+      const d = cfg.tipo === "sube" ? azar(12, 24) / (0.6 + z * .5) : azar(5, 10);
+      const p = document.createElement("b");
+      p.className = "p" + (z < .45 ? " lejos" : "") + (extra.cls ? " " + extra.cls : "");
+      const s = azar(...(extra.tam || cfg.tam)) * (0.55 + z * .6);
+      const st = {"--x": (cfg.bordes ? (Math.random() < .5 ? azar(0, 6) : azar(88, 95)) : azar(0, 96)) + "%", "--y": azar(2, 90) + "%", "--s": s + "px", "--z": z.toFixed(2),
+        "--o": (azar(...cfg.opa) * (0.5 + z * .5)).toFixed(2), "--d": d + "s", "--dl": (-azar(0, d)) + "s",
+        "--tx": azar(-40, 40) + "px", "--ty": azar(-45, 45) + "px", "--h": alto + "px",
+        "--sp": azar(4, 9) + "s", "--r": azar(10, 40) + "deg"};
+      for (const k in st) p.style.setProperty(k, st[k]);
+      p.innerHTML = `<i>${html}</i>`;
+      capa.append(p);
+    };
+    for (let k = 0; k < Math.round(cfg.n * red); k++)
+      pieza(cfg.emojis ? `<span class="emo">${elige(cfg.emojis)}</span>` : `<svg viewBox="0 0 24 24">${fig[elige(cfg.formas)].replaceAll('"F"', `"url(#g-${elige(cfg.colores)})"`)}</svg>`);
+    for (let k = 0; k < Math.round((cfg.chats || 0) * red); k++)
+      pieza(`<span class="tb${k % 2 ? " der" : ""}"><b></b><b></b><b></b></span>`, {cls: "chat", tam: [30, 46]});
+    for (let k = 0; k < (cfg.fugaces || 0); k++) {
+      const f = document.createElement("span"); f.className = "shoot";
+      const d = azar(7, 13);
+      f.style.cssText = `--x:${azar(45, 100)}%;--y:${azar(0, 55)}%;--d:${d}s;--dl:${-azar(0, d)}s`;
+      capa.append(f);
+    }
+    if (cfg.decor) capa.insertAdjacentHTML("afterbegin", cfg.decor);
+    if (cfg.olas) capa.insertAdjacentHTML("beforeend",
+      '<svg class="waves" viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="rgb(13 11 16/.08)" d="M0 60 Q150 10 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V110 H0z"/></svg>' +
+      '<svg class="waves w2" viewBox="0 0 2400 80" preserveAspectRatio="none"><path fill="rgb(13 11 16/.1)" d="M0 40 Q200 0 400 40 T800 40 T1200 40 T1600 40 T2000 40 T2400 40 V80 H0z"/></svg>');
+    sec.prepend(capa);
+    capas.push([sec, capa]);
+  });
+  // Profundidad: al bajar por la página, lo cercano se mueve más que lo lejano
+  if (!quieto) {
+    let pend = false;
+    const mover = () => {
+      pend = false;
+      for (const [sec, capa] of capas) {
+        const r = sec.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > innerHeight + 100) continue;
+        capa.style.setProperty("--sy", ((innerHeight / 2 - (r.top + r.height / 2)) * .18).toFixed(1));
+      }
+    };
+    addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(mover); } }, {passive: true});
+    mover();
+    // y en el ordenador, también siguen un poco al ratón en la portada
+    const heroFx = $(".hero .fx");
+    if (heroFx && matchMedia("(hover: hover)").matches)
+      $(".hero").addEventListener("pointermove", e => {
+        heroFx.style.setProperty("--mx", (e.clientX / innerWidth - .5).toFixed(3));
+        heroFx.style.setProperty("--my", (e.clientY / innerHeight - .5).toFixed(3));
+      });
+  }
 
   // Barra de abajo en el móvil: aparece al pasar la portada
   const bar = $("#bar");

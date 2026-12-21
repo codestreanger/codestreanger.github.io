@@ -79,7 +79,13 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:none}
 .price strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:38px}
 .tag{background:var(--yel);color:var(--dark);font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px}
 .note{color:var(--soft);font-size:14px;margin-top:10px}
-.stage{position:relative;justify-self:center;width:min(340px,100%)}
+.stage{position:relative;justify-self:center;width:min(300px,100%)}
+/* dos móviles más, inclinados detrás del principal */
+.side{position:absolute;top:9%;width:60%;aspect-ratio:9/16;border-radius:30px;padding:7px;background:linear-gradient(160deg,#3d3742,#110e13);z-index:0;animation:float 7s ease-in-out infinite}
+.side video{width:100%;height:100%;object-fit:cover;border-radius:24px;background:#000;filter:brightness(.85)}
+.side.l{left:-29%;rotate:-11deg;box-shadow:0 0 0 2px rgb(91 140 255/.8),0 0 36px rgb(91 140 255/.5),0 30px 60px -20px #000;animation-delay:-2s}
+.side.r{right:-29%;rotate:11deg;box-shadow:0 0 0 2px rgb(46 230 168/.8),0 0 36px rgb(46 230 168/.45),0 30px 60px -20px #000;animation-delay:-4s}
+.stage .phone{z-index:1}
 .phone{position:relative;width:100%;aspect-ratio:9/16;border-radius:38px;padding:10px;background:linear-gradient(160deg,#3d3742,#110e13);box-shadow:0 40px 80px -30px #000,0 0 0 1px #4d4652 inset;transform:rotate(3deg);animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:rotate(1deg) translateY(-10px)}}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#000}
@@ -109,6 +115,24 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:none}
 .vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#000}
 .vid figcaption{font-weight:600;font-size:15px;margin-top:10px;text-align:center}
 .vid:nth-child(4n+1){--c:var(--red)}.vid:nth-child(4n+2){--c:var(--yel)}.vid:nth-child(4n+3){--c:var(--blue)}.vid:nth-child(4n+4){--c:var(--mint)}
+
+/* tira de portadas que se mueve sola */
+.cinta{width:100vw;margin:34px 0 0 calc(50% - 50vw);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.cinta-in{display:flex;width:max-content;padding:16px 0 26px;animation:run 70s linear infinite}
+.cinta:hover .cinta-in{animation-play-state:paused}
+.cinta img{flex:none;width:150px;height:auto;aspect-ratio:9/16;object-fit:cover;margin-right:18px;border-radius:16px;background:#111;box-shadow:0 0 0 2px var(--c),0 0 20px -2px var(--c);transition:transform .25s}
+.cinta img:nth-child(4n+1){--c:var(--red)}.cinta img:nth-child(4n+2){--c:var(--yel)}.cinta img:nth-child(4n+3){--c:var(--blue)}.cinta img:nth-child(4n+4){--c:var(--mint)}
+.cinta img:nth-child(odd){rotate:-2deg}.cinta img:nth-child(even){rotate:2deg}
+.cinta img:hover{transform:scale(1.08)}
+.mas{margin-top:8px;color:var(--soft);font-size:15px}
+.desliza{display:none}
+@media(max-width:860px){
+  .vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:28px calc(-1 * max(5vw,16px)) 0;padding:8px max(5vw,16px) 30px;scrollbar-width:none}
+  .vids::-webkit-scrollbar{display:none}
+  .vids .vid{flex:0 0 62%;scroll-snap-align:center}
+  .desliza{display:block;margin-top:-14px;color:var(--soft);font-size:14px;font-weight:600}
+  .cinta{margin-top:18px}.cinta img{width:110px;margin-right:14px;border-radius:12px}
+}
 
 /* cómo funciona */
 .how{background:var(--mint);color:var(--dark)}
@@ -292,7 +316,8 @@ footer nav a{color:var(--soft);padding:8px 0}
 
 @media(max-width:860px){
   .hero .wrap,.two,.howgrid{grid-template-columns:minmax(0,1fr)}
-  .stage{width:min(260px,70vw);margin-top:10px}
+  .stage{width:min(220px,56vw);margin-top:10px}
+  .side{border-radius:22px;padding:5px}.side video{border-radius:18px}
   .chip{font-size:12px;padding:6px 10px}
   .chip.c1{left:-26px}.chip.c2{right:-22px}.chip.c3{left:-16px}
   .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -360,6 +385,8 @@ footer nav a{color:var(--soft);padding:8px 0}
       <span class="chip c1" aria-hidden="true">Guion</span>
       <span class="chip c2" aria-hidden="true">Voz</span>
       <span class="chip c3" aria-hidden="true">Subtítulos</span>
+      <div class="side l" aria-hidden="true"><video src="clips/h1.mp4" poster="img/h1.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="side r" aria-hidden="true"><video src="clips/h2.mp4" poster="img/h2.jpg" muted loop playsinline preload="none"></video></div>
       <div class="phone">
         <video id="vid" src="video-promo.mp4" poster="portada.jpg" autoplay muted loop playsinline preload="metadata"></video>
         <button class="sound" id="sound" type="button" aria-label="Activar el sonido y ver el vídeo desde el principio">
@@ -378,6 +405,9 @@ footer nav a{color:var(--soft);padding:8px 0}
     <h2 class="rv">Todos estos vídeos salieron de <span class="hl">una carpeta</span></h2>
     <p class="lead rv">Animales, ciencia, terror… Tú escribes el tema y Claude hace el resto.</p>
     <div class="vids" id="vids"></div>
+    <p class="desliza">Desliza para ver más →</p>
+    <div class="cinta" aria-hidden="true"><div class="cinta-in" id="cinta"></div></div>
+    <p class="mas rv">Y muchos más: todos hechos con este mismo método.</p>
   </div>
 </section>
 
@@ -514,12 +544,15 @@ footer nav a{color:var(--soft);padding:8px 0}
   // =================================
 
   const ejemplos = [
-    ["v1","El pulpo y sus 3 corazones"],["v2","Un tardígrado en el espacio"],
-    ["v3","La parada 13 (terror)"],["v4","¿Y si tocas esta rana?"],
-    ["v5","Internet va bajo el mar"],["v6","La medusa avispa de mar"],
-    ["v7","Su cuarto no tiene ventana"],["v8","El dragón de Komodo"]
+    ["d1","¿Los dinosaurios no murieron todos?"],["d2","¿Cucarachas en casa?"],
+    ["d3","El ajolote que se regenera"],["d4","Si te ataca un enjambre"]
   ];
-  const temas = ["PULPOS","TARDÍGRADOS","TERROR","RANAS VENENOSAS","INTERNET","MEDUSAS","MISTERIO","DRAGONES DE KOMODO","CIENCIA","ANIMALES"];
+  // portadas de la tira que se mueve (los más bonitos primero)
+  const portadas = ["que-pasa-si-te-ataca-un-hipopotamo","turno-de-noche-en-la-gasolinera-parte-1","que-pasa-si-pisas-un-pez-piedra",
+    "el-escalon-catorce-parte-1","el-pulpo-tiene-tres-corazones","que-pasa-si-te-muerde-una-serpiente-taipan","la-parada-13-parte-1",
+    "que-pasa-si-un-tardigrado-va-al-espacio","que-pasa-si-te-pica-una-medusa-avispa-de-mar","la-ventana-que-no-existe-parte-1",
+    "que-pasa-si-tocas-una-rana-dardo-venenosa","que-pasa-si-te-muerde-un-dragon-de-komodo","internet-viaja-por-el-fondo-del-mar"];
+  const temas = ["DINOSAURIOS","CUCARACHAS","AJOLOTES","ABEJAS","HIPOPÓTAMOS","TERROR","PULPOS","TARDÍGRADOS","MISTERIO","CIENCIA","ANIMALES"];
   const ico = {
     carpeta:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     guia:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/>',
@@ -543,6 +576,7 @@ footer nav a{color:var(--soft);padding:8px 0}
 
   $("#ticker").innerHTML = [...temas, ...temas].map(t => `<span>${t}</span>`).join("");
   $("#vids").innerHTML = ejemplos.map(([f,t]) => `<figure class="vid rv"><div class="frame"><video src="clips/${f}.mp4" poster="img/${f}.jpg" muted loop playsinline preload="none" aria-label="Vídeo de ejemplo: ${t}"></video></div><figcaption>${t}</figcaption></figure>`).join("");
+  $("#cinta").innerHTML = [...portadas, ...portadas].map(p => `<img src="img/p/${p}.jpg" alt="" loading="lazy" width="240" height="427">`).join("");
   $("#cards").innerHTML = incluye.map(([b,s,t,d]) => `<div class="card rv"><div class="big">${b}${s ? `<small>${s}</small>` : ""}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
 
   if (!CONFIG.proximamente) {
@@ -609,7 +643,7 @@ footer nav a{color:var(--soft);padding:8px 0}
       const v = e.target;
       if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
     }), {threshold:.3});
-    $$("#vids video").forEach(v => vo.observe(v));
+    $$("#vids video, .side video").forEach(v => vo.observe(v));
   }
 
   // Demostración del chat: se reproduce cuando se ve, y se repite

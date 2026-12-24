@@ -94,7 +94,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:none}
 .sound svg{width:18px;height:18px}
 .chip{position:absolute;z-index:2;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;font-weight:800;font-size:14px;color:var(--dark);box-shadow:0 10px 24px -10px #000;animation:bob 4s ease-in-out infinite}
 .chip::before{content:"✓"}
-.chip.c1{background:var(--yel);left:-34px;top:14%}
+.chip.c1{background:var(--yel);left:-34px;top:30%}
 .chip.c2{background:var(--mint);right:-30px;top:42%;animation-delay:-1.3s}
 .chip.c3{background:var(--cream);left:-22px;bottom:18%;animation-delay:-2.6s}
 @keyframes bob{50%{transform:translateY(-12px)}}
@@ -760,6 +760,7 @@ footer nav a{color:var(--soft);padding:8px 0}
     vid.currentTime = 0; vid.muted = false; vid.loop = false; vid.controls = true;
     vid.play().catch(() => {});
     btn.hidden = true;
+    $$(".stage .chip").forEach(c => c.hidden = true); // para que no tapen el vídeo
   });
 }
 </script>

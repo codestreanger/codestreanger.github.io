@@ -86,6 +86,9 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:none}
 .side.l{left:-29%;rotate:-11deg;box-shadow:0 0 0 2px rgb(91 140 255/.8),0 0 36px rgb(91 140 255/.5),0 30px 60px -20px #000;animation-delay:-2s}
 .side.r{right:-29%;rotate:11deg;box-shadow:0 0 0 2px rgb(46 230 168/.8),0 0 36px rgb(46 230 168/.45),0 30px 60px -20px #000;animation-delay:-4s}
 .stage .phone{z-index:1}
+.abre{position:absolute;z-index:2;left:50%;top:calc(100% + 28px);transform:translateX(-50%);width:min(330px,86vw);padding:14px 18px;border-radius:16px;background:var(--panel);border:2px solid var(--yel);text-align:center;font-size:15px;line-height:1.45;text-decoration:none}
+.abre b{display:block;color:var(--yel);font-size:17px}.abre u{text-underline-offset:3px}
+.stage:has(.abre:not([hidden])){margin-bottom:124px}
 .phone{position:relative;width:100%;aspect-ratio:9/16;border-radius:38px;padding:10px;background:linear-gradient(160deg,#3d3742,#110e13);box-shadow:0 40px 80px -30px #000,0 0 0 1px #4d4652 inset;transform:rotate(3deg);animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:rotate(1deg) translateY(-10px)}}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#000}
@@ -394,6 +397,7 @@ footer nav a{color:var(--soft);padding:8px 0}
           Toca para oírlo
         </button>
       </div>
+      <a class="abre soononly" href="#lista"><b>Los planes se abren muy pronto</b><u>Apúntate a la lista</u> y te aviso.</a>
     </div>
   </div>
 </section>

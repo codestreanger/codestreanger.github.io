@@ -46,7 +46,8 @@ p{margin:0}
 .plan .cost strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:52px;line-height:1}
 .plan.top .cost strong{color:var(--yel)}
 .plan .cost span{color:var(--soft);font-size:15px}
-.plan .launch{margin-top:8px;font-size:14px;font-weight:700;color:var(--mint)}
+.plan .launch{margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:15px;font-weight:700;color:var(--ink)}
+.plan .launch b{background:var(--mint);color:var(--dark);font-weight:800;font-size:15px;padding:6px 14px;border-radius:99px}
 .plan ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:11px}
 .plan li{display:flex;gap:10px;font-size:15.5px;line-height:1.45}
 .plan li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--mint);color:var(--dark);font-size:12px;font-weight:800}
@@ -655,7 +656,7 @@ footer nav a{color:var(--soft);padding:8px 0}
   $$("[data-plan]").forEach(c => {
     const p = CONFIG[c.dataset.plan], a = c.querySelector(".btn"), l = c.querySelector(".launch");
     c.querySelector(".cost strong").textContent = precioDe(p);
-    l.textContent = "Precio de lanzamiento. Después, " + p.normal; l.hidden = !CONFIG.lanzamiento;
+    l.innerHTML = `<b>Lanzamiento: ahorras $${p.normal.slice(1) - p.lanzamiento.slice(1)}</b><span>Después costará ${p.normal}</span>`; l.hidden = !CONFIG.lanzamiento;
     if (p.enlace && !CONFIG.proximamente) a.href = p.enlace;
     else { a.classList.add("off"); a.textContent = "Disponible muy pronto"; a.setAttribute("aria-disabled", "true"); }
   });
@@ -678,7 +679,11 @@ footer nav a{color:var(--soft);padding:8px 0}
   } else {
     // Modo próximamente: los botones llevan a la lista de espera
     $$("[data-venta]").forEach(a => { a.classList.add("off"); a.href = "#lista"; });
-    if (CONFIG.verPlanes) $$(".info").forEach(e => e.hidden = false);
+    if (CONFIG.verPlanes) {
+      $$(".info").forEach(e => e.hidden = false);
+      // Los botones de arriba y de la barra del móvil llevan a los planes
+      $$("header .btn, #bar .btn").forEach(a => { a.textContent = a.dataset.venta; a.href = "#planes"; a.classList.remove("off"); });
+    }
   }
   if (CONFIG.correoSoporte) {
     const a = document.createElement("a");

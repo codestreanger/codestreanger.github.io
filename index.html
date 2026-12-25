@@ -599,11 +599,11 @@ footer nav a{color:var(--soft);padding:8px 0}
 {
   // ===== CAMBIA AQUÍ TUS DATOS =====
   const CONFIG = {
-    proximamente: true,        // true = aún no se puede comprar (lista de espera); false = venta abierta
+    proximamente: false,       // true = aún no se puede comprar (lista de espera); false = venta abierta
     verPlanes: true,           // true = enseña los planes y precios aunque la venta no esté abierta
     lanzamiento: true,         // true = precio de lanzamiento; false = precio normal
-    basico:  { lanzamiento: "$19", normal: "$29", enlace: "" }, // enlace = enlace de pago de Hotmart de ese plan
-    premium: { lanzamiento: "$59", normal: "$99", enlace: "" }, // mientras esté vacío, su botón no se puede pulsar
+    basico:  { lanzamiento: "$19", normal: "$29", enlace: "https://pay.hotmart.com/H109096100V?off=2y2k1sbp" }, // enlace = enlace de pago de Hotmart de ese plan
+    premium: { lanzamiento: "$59", normal: "$99", enlace: "https://pay.hotmart.com/H109096100V?off=5ajuxkmy" }, // mientras esté vacío, su botón no se puede pulsar
     comunidad: "$9",           // comunidad premium, al mes
     whatsapp: "",              // tu número con prefijo, solo cifras, p. ej. "34600000000" ("" para quitarlo)
     correoSoporte: "codestreanger@gmail.com", // correo de soporte que sale en "Entrega y soporte" ("" para no enseñarlo)

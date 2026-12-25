@@ -16,7 +16,7 @@
   --red:#ff3b2f;--red2:#ff6a5c;--yel:#ffd23f;--blue:#5b8cff;--mint:#2ee6a8;--cream:#fff3e3;--dark:#141016;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 img,video{max-width:100%;display:block}
 [hidden]{display:none!important}
@@ -33,6 +33,29 @@ p{margin:0}
 .hl{color:var(--yel);position:relative;white-space:nowrap;isolation:isolate}
 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.02em;height:.2em;background:var(--red);border-radius:4px;z-index:-1;transform-origin:left;transform:scaleX(0);animation:mark .8s .5s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes mark{to{transform:scaleX(1)}}
+
+/* planes */
+#planes{scroll-margin-top:28px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:38px auto 0;max-width:980px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px 28px;border-radius:26px;background:var(--panel);border:1px solid var(--line)}
+.plan.top{border:2px solid var(--yel);background:linear-gradient(160deg,#3a2a05,#1d1823 60%);box-shadow:0 24px 60px -26px rgb(255 210 63/.6)}
+.plan .best{position:absolute;top:0;right:24px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:0 0 12px 12px}
+.plan h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px}
+.plan .para{color:var(--soft);font-size:15px}
+.plan .cost{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:18px}
+.plan .cost strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:52px;line-height:1}
+.plan.top .cost strong{color:var(--yel)}
+.plan .cost span{color:var(--soft);font-size:15px}
+.plan .launch{margin-top:8px;font-size:14px;font-weight:700;color:var(--mint)}
+.plan ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:11px}
+.plan li{display:flex;gap:10px;font-size:15.5px;line-height:1.45}
+.plan li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--mint);color:var(--dark);font-size:12px;font-weight:800}
+.plan.top li::before{background:var(--yel)}
+.plan .foot{margin-top:auto}
+.plan .btn{width:100%}
+.plan .aviso{margin-top:16px;font-size:13.5px;color:var(--soft)}
+.plansnote{margin:22px auto 0;max-width:70ch;text-align:center;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px}.plan.top{order:-1}}
 
 /* botones */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:16px;background:var(--red);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 0 #a81f16,0 18px 40px -14px var(--red);transition:transform .15s,box-shadow .15s}
@@ -242,7 +265,7 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--soft);padding-bottom:14px}
 
 /* entrega y soporte */
-.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
 .terms .item{padding:22px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
 .terms h3{font-size:18px}
 .terms p{color:var(--soft);font-size:15px}
@@ -361,7 +384,7 @@ footer nav a{color:var(--soft);padding:8px 0}
 <header>
   <div class="wrap">
     <div class="logo">CODE <b>STREANGER</b></div>
-    <a class="btn buy" data-venta="Comprar por {precio}">Próximamente</a>
+    <a class="btn buy" data-venta="Ver los planes">Próximamente</a>
   </div>
 </header>
 
@@ -381,7 +404,7 @@ footer nav a{color:var(--soft);padding:8px 0}
         </div>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </form>
-      <div class="price" hidden><s class="p-old">$19</s><strong class="p-now">$9</strong><span class="tag p-off">OFERTA</span></div>
+      <div class="price" hidden><span>Desde</span><strong class="p-now"></strong><span>+ impuestos</span></div>
       <p class="note sale" hidden>Pago único. Recibes el acceso en tu correo al instante.</p>
     </div>
     <div class="stage">
@@ -468,7 +491,7 @@ footer nav a{color:var(--soft);padding:8px 0}
       <div class="comm pro">
         <span class="best">Recomendada</span>
         <span class="crown" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg></span>
-        <div><h3>Comunidad premium <span class="tg">De pago</span></h3><p>Te ayudo a mejorar paso a paso.</p>
+        <div><h3>Comunidad premium <span class="tg">De pago</span></h3><p>Te ayudo a mejorar paso a paso.<span class="sale info" hidden> <b class="p-com"></b> al mes, y el plan Premium trae el primer mes incluido.</span></p>
           <ul class="perks"><li>Nuevos estilos y plantillas en cuanto salen</li><li>Consejos avanzados</li><li>Un vídeo nuevo cada semana</li><li>Novedades de IA al día</li><li>Formas de ganar dinero</li></ul></div>
       </div>
     </div>
@@ -476,6 +499,44 @@ footer nav a{color:var(--soft);padding:8px 0}
       <span class="ico" aria-hidden="true">!</span>
       <p><strong>Sin promesas falsas:</strong> no garantizo ingresos. Lo que ganes depende de tu trabajo, de tu constancia y del empeño que pongas. Lo que sí te llevas es la herramienta para hacer vídeos de calidad en minutos y publicar mucho más.</p>
     </div>
+  </div>
+</section>
+
+<section class="band sale info" id="planes" style="padding-top:0" hidden>
+  <div class="wrap">
+    <div class="center"><h2 class="rv">Elige tu plan</h2><p class="lead rv">Los dos traen la misma carpeta para crear vídeos. Cambia cuánta ayuda quieres para empezar.</p></div>
+    <div class="plans">
+      <article class="plan rv" data-plan="basico">
+        <h3>Básico</h3><p class="para">Para quien se apaña con una guía escrita.</p>
+        <p class="cost"><strong></strong><span>+ impuestos · pago único</span></p><p class="launch"></p>
+        <ul>
+          <li>La carpeta Code Streanger</li>
+          <li>3 plantillas de vídeo listas para usar</li>
+          <li>Guía de instalación escrita, paso a paso</li>
+          <li>Comunidad gratis en Telegram</li>
+          <li>Un enlace de afiliado: puedes ganar un 30 % por cada venta que recomiendes</li>
+        </ul>
+        <div class="foot"><a class="btn">Quiero el Básico</a>
+        <p class="aviso"><b>Ten en cuenta:</b> la instalación la haces tú con la guía.</p></div>
+      </article>
+      <article class="plan top rv" data-plan="premium">
+        <span class="best">Recomendado</span>
+        <h3>Premium</h3><p class="para">Para quien quiere verlo todo en vídeo.</p>
+        <p class="cost"><strong></strong><span>+ impuestos · pago único</span></p><p class="launch"></p>
+        <ul>
+          <li><b>Todo lo del plan Básico</b></li>
+          <li>Curso en vídeo: instalar, conectar tu voz, crear tu primer vídeo y publicarlo</li>
+          <li>1 mes de comunidad premium incluido</li>
+          <li>Bono: 50 ideas de vídeos con su gancho</li>
+          <li>Bono: calendario «Tu primer mes»</li>
+          <li>Incluimos un afiliado con el que puedes generar dinero: 40 % mientras estés en la comunidad premium</li>
+        </ul>
+        <div class="foot"><a class="btn">Quiero el Premium</a>
+        <p class="aviso">Después del mes incluido, seguir en la comunidad premium es opcional: <span class="p-com"></span> al mes.</p></div>
+      </article>
+    </div>
+    <p class="plansnote">Precios en dólares (USD). Los impuestos dependen de tu país y los ves antes de pagar. Claude y ElevenLabs se pagan aparte. El pago lo gestiona Hotmart.</p>
+    <p class="center soononly" style="margin-top:22px"><a class="btn" href="#lista">Avísame cuando se abran →</a></p>
   </div>
 </section>
 
@@ -496,20 +557,20 @@ footer nav a{color:var(--soft);padding:8px 0}
       <details><summary>¿Tengo que salir yo en los vídeos?</summary><p>No. Son vídeos ilustrados y animados: no tienes que enseñar tu cara ni grabarte.</p></details>
       <details><summary>¿Los vídeos son míos?</summary><p>Sí. Se crean en tu ordenador y los subes tú a tus redes cuando quieras.</p></details>
       <details class="soononly"><summary>¿Cuándo sale?</summary><p>Muy pronto. Apúntate a la lista de espera y te aviso por correo el mismo día.</p></details>
-      <details class="sale" hidden><summary>¿Cuándo lo recibo?</summary><p>Al instante. Nada más pagar te llega a tu correo el enlace de descarga con todo.</p></details>
-      <details class="sale" hidden><summary>¿Puedo pedir un reembolso?</summary><p>Sí, durante los 7 días siguientes a la compra, desde tu cuenta de Hotmart. Pasado ese plazo, las ventas son definitivas. Si tienes dudas, pregúntame antes de comprar.</p></details>
+      <details class="sale info" hidden><summary>¿Cuándo lo recibo?</summary><p>Al instante. Nada más pagar te llega a tu correo el acceso a la zona de alumnos, con todo lo de tu plan.</p></details>
+      <details class="sale info" hidden><summary>¿Tengo que pagar algo cada mes?</summary><p>A Code Streanger, no: es un pago único. Sí necesitas tus cuentas de pago de Claude y de ElevenLabs, que son de otras empresas. La comunidad premium es opcional.</p></details>
+      <details class="sale info" hidden><summary>¿Puedo pedir un reembolso?</summary><p>No, una vez pasada la garantía de Hotmart. Es un producto digital y se entrega al instante.</p></details>
     </div>
   </div>
 </section>
 
-<section class="band sale" id="entrega" style="padding-top:0" hidden>
+<section class="band sale info" id="entrega" style="padding-top:0" hidden>
   <div class="wrap">
     <h2>Entrega y soporte</h2>
     <p class="lead">Antes de comprar, esto es lo que tienes que saber.</p>
     <div class="terms">
       <div class="item"><h3>Entrega al instante</h3><p>Nada más pagar, recibes en tu correo el acceso a la zona de alumnos, con la descarga y todo tu plan. Sin esperas.</p></div>
-      <div class="item"><h3>Garantía de 7 días</h3><p>Puedes pedir el reembolso durante los 7 días siguientes a tu compra, a través de Hotmart. Después, las ventas son definitivas. <a href="terminos.html#reembolsos">Leer las condiciones</a>.</p></div>
-      <div class="item"><h3>Te ayudo con la instalación</h3><p>Si algo no va o la descarga falla, escríbeme<span class="soporte"></span> y lo resolvemos.</p></div>
+      <div class="item"><h3>Ayuda para empezar</h3><p>Con el Básico tienes la guía escrita y la comunidad gratis. Con el Premium, además, el curso en vídeo. Si la descarga falla, escríbeme<span class="soporte"></span>.</p></div>
     </div>
   </div>
 </section>
@@ -517,35 +578,39 @@ footer nav a{color:var(--soft);padding:8px 0}
 <section class="band final" id="comprar">
   <div class="wrap">
     <h2 class="rv" id="finalh" data-venta-h="Tu primer vídeo empieza hoy">Tu primer vídeo empieza muy pronto</h2>
-    <p class="lead sale" hidden>Pago único, sin suscripción.</p>
+    <p class="lead sale" hidden>Elige tu plan. Se paga una sola vez.</p>
     <p class="lead soononly">Apúntate y serás de los primeros en saberlo.</p>
-    <div class="price" hidden><s class="p-old">$19</s><strong class="p-now">$9</strong><span class="tag p-off">OFERTA</span></div>
-    <p class="sale" style="margin-top:20px" hidden><a class="btn pay" data-venta="Quiero Code Streanger →">Próximamente</a></p>
+    <div class="price" hidden><span>Desde</span><strong class="p-now"></strong><span>+ impuestos</span></div>
+    <p class="sale" style="margin-top:20px" hidden><a class="btn" data-venta="Ver los planes →">Próximamente</a></p>
     <p class="soononly" style="margin-top:8px"><a class="btn" href="#lista" id="tolist">Apuntarme a la lista →</a></p>
-    <p class="legal sale" hidden>Producto digital con acceso inmediato y garantía de 7 días a través de Hotmart. Al comprar aceptas los <a href="terminos.html">términos y condiciones</a>.</p>
+    <p class="legal sale" hidden>Producto digital con acceso inmediato a través de Hotmart. Al comprar aceptas los <a href="terminos.html">términos y condiciones</a>.</p>
     <a class="wa" id="wa" href="#" hidden>¿Dudas antes de comprar? Escríbeme por WhatsApp</a>
   </div>
 </section>
 
 <footer>© <span id="year"></span> Code Streanger. Los vídeos de ejemplo están hechos con este mismo método.
-  <nav class="sale" hidden aria-label="Información legal"><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Privacidad</a><a href="terminos.html#reembolsos">Política de reembolsos</a></nav>
+  <nav class="sale info" hidden aria-label="Información legal"><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Privacidad</a><a href="terminos.html#reembolsos">Política de reembolsos</a></nav>
 </footer>
 
-<div class="bar" id="bar"><strong class="p-now sale" hidden>$9</strong><span class="barsoon">Code Streanger</span><a class="btn pay" data-venta="Comprar ahora">Próximamente</a></div>
+<div class="bar" id="bar"><span class="sale" hidden>Desde <strong class="p-now"></strong></span><span class="barsoon">Code Streanger</span><a class="btn" data-venta="Ver los planes">Próximamente</a></div>
 
 <script>
 {
   // ===== CAMBIA AQUÍ TUS DATOS =====
   const CONFIG = {
-    proximamente: true,        // true = botones "Próximamente" y sin precios; false = página de venta
-    precio: "$9",              // precio actual
-    precioAntes: "$19",        // precio tachado ("" para quitarlo)
-    enlaceCompra: "#",         // tu enlace de pago (Hotmart, Stripe, Gumroad...)
+    proximamente: true,        // true = aún no se puede comprar (lista de espera); false = venta abierta
+    verPlanes: true,           // true = enseña los planes y precios aunque la venta no esté abierta
+    lanzamiento: true,         // true = precio de lanzamiento; false = precio normal
+    basico:  { lanzamiento: "$19", normal: "$29", enlace: "" }, // enlace = enlace de pago de Hotmart de ese plan
+    premium: { lanzamiento: "$59", normal: "$99", enlace: "" }, // mientras esté vacío, su botón no se puede pulsar
+    comunidad: "$9",           // comunidad premium, al mes
     whatsapp: "",              // tu número con prefijo, solo cifras, p. ej. "34600000000" ("" para quitarlo)
     correoSoporte: "codestreanger@gmail.com", // correo de soporte que sale en "Entrega y soporte" ("" para no enseñarlo)
     listaEspera: "https://formspree.io/f/mzegjpye" // dirección que guarda los correos, p. ej. "https://formspree.io/f/abcdwxyz"
   };
   // =================================
+  // Vista previa de la página de venta: solo funciona en este ordenador, añadiendo ?venta a la dirección
+  if (["localhost", "127.0.0.1", ""].includes(location.hostname) && location.search === "?venta") CONFIG.proximamente = false;
 
   const ejemplos = [
     ["d1","¿Los dinosaurios no murieron todos?"],["d2","¿Cucarachas en casa?"],
@@ -583,32 +648,42 @@ footer nav a{color:var(--soft);padding:8px 0}
   $("#cinta").innerHTML = [...portadas, ...portadas].map(p => `<img src="img/p/${p}.jpg" alt="" loading="lazy" width="240" height="427">`).join("");
   $("#cards").innerHTML = incluye.map(([b,s,t,d]) => `<div class="card rv"><div class="big">${b}${s ? `<small>${s}</small>` : ""}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
 
+  // Precios y botones de los planes
+  const precioDe = p => CONFIG.lanzamiento ? p.lanzamiento : p.normal;
+  $$(".p-now").forEach(e => e.textContent = precioDe(CONFIG.basico));
+  $$(".p-com").forEach(e => e.textContent = CONFIG.comunidad);
+  $$("[data-plan]").forEach(c => {
+    const p = CONFIG[c.dataset.plan], a = c.querySelector(".btn"), l = c.querySelector(".launch");
+    c.querySelector(".cost strong").textContent = precioDe(p);
+    l.textContent = "Precio de lanzamiento. Después, " + p.normal; l.hidden = !CONFIG.lanzamiento;
+    if (p.enlace && !CONFIG.proximamente) a.href = p.enlace;
+    else { a.classList.add("off"); a.textContent = "Disponible muy pronto"; a.setAttribute("aria-disabled", "true"); }
+  });
+
   if (!CONFIG.proximamente) {
     // Modo venta: precios, textos de compra y enlaces
     $("#soon").hidden = true;
     $(".barsoon").hidden = true;
     $$(".price,.sale").forEach(e => e.hidden = false);
     $$(".soononly").forEach(e => e.hidden = true);
-    $$(".p-now").forEach(e => e.textContent = CONFIG.precio);
-    $$(".p-old").forEach(e => { e.textContent = CONFIG.precioAntes; e.hidden = !CONFIG.precioAntes; });
-    $$(".p-off").forEach(e => e.hidden = !CONFIG.precioAntes);
     $$("[data-venta]").forEach(a => {
-      a.textContent = a.dataset.venta.replace("{precio}", CONFIG.precio);
-      a.href = a.classList.contains("pay") ? CONFIG.enlaceCompra : "#comprar";
+      a.textContent = a.dataset.venta;
+      a.href = "#planes";
       a.classList.remove("off");
     });
     $("#finalh").textContent = $("#finalh").dataset.ventaH;
     const wa = $("#wa");
     if (CONFIG.whatsapp) { wa.href = "https://wa.me/" + CONFIG.whatsapp; wa.hidden = false; }
-    if (CONFIG.correoSoporte) {
-      const a = document.createElement("a");
-      a.href = "mailto:" + CONFIG.correoSoporte; a.textContent = CONFIG.correoSoporte;
-      $(".soporte").append(" a ", a);
-    }
     $("#lista").hidden = true; $("#herobtn").hidden = false;
   } else {
     // Modo próximamente: los botones llevan a la lista de espera
     $$("[data-venta]").forEach(a => { a.classList.add("off"); a.href = "#lista"; });
+    if (CONFIG.verPlanes) $$(".info").forEach(e => e.hidden = false);
+  }
+  if (CONFIG.correoSoporte) {
+    const a = document.createElement("a");
+    a.href = "mailto:" + CONFIG.correoSoporte; a.textContent = CONFIG.correoSoporte;
+    $(".soporte").append(" a ", a);
   }
   // Al ir a la lista de espera, el cursor se pone en el correo
   $$('a[href="#lista"]').forEach(a => a.addEventListener("click", () => setTimeout(() => $("#mail").focus({preventScroll:true}), 500)));
@@ -757,7 +832,10 @@ footer nav a{color:var(--soft);padding:8px 0}
 
   // Barra de abajo en el móvil: aparece al pasar la portada
   const bar = $("#bar");
-  new IntersectionObserver(es => bar.classList.toggle("show", !es[0].isIntersecting)).observe($(".hero"));
+  // (se esconde en la portada y encima de los planes, para no tapar sus botones)
+  const tapa = new Set();
+  const bo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tapa.add(e.target) : tapa.delete(e.target)); bar.classList.toggle("show", !tapa.size); });
+  bo.observe($(".hero")); bo.observe($("#planes"));
 
   const vid = $("#vid"), btn = $("#sound");
   btn.addEventListener("click", () => {
